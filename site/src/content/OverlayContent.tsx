@@ -453,6 +453,7 @@ export function TextualContent() {
 export function AudiovisualContent() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
   const closeVideoRef = useRef<HTMLButtonElement>(null);
+  const activeEpisode = bizarreBooks.find((episode) => episode.youtubeId === activeVideo);
 
   // While the video lightbox is open, move focus to its close button and
   // let Escape dismiss it (dialog semantics for keyboard users).
@@ -470,18 +471,7 @@ export function AudiovisualContent() {
     <div style={{ padding: '0 20px', height: '100%', overflowY: 'auto' }}>
       
       <CollapsibleSection title="Bizarre Books — Occult folklore non-fiction video series" defaultOpen={true}>
-        <p style={{ 
-          marginBottom: '28px', 
-          color: 'var(--ivory-dim)', 
-          fontSize: '1.05rem', 
-          lineHeight: '1.6',
-          fontFamily: 'var(--font-serif)',
-          fontStyle: 'italic'
-        }}>
-          Experimental, atmospheric video essays exploring regional New England folklore and historical occult stories.
-        </p>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '20px', marginBottom: '32px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '28px', marginBottom: '32px' }}>
           {bizarreBooks.map((episode) => (
             <div 
               key={episode.youtubeId} 
@@ -499,7 +489,7 @@ export function AudiovisualContent() {
                 background: 'rgba(255,255,255,0.03)', 
                 border: '1px solid var(--rule-dark)', 
                 borderRadius: '8px', 
-                padding: '20px', 
+                overflow: 'hidden',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
               }}
@@ -512,6 +502,14 @@ export function AudiovisualContent() {
                 e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
               }}
             >
+              <div style={{ aspectRatio: '16 / 9', background: '#000' }}>
+                <img
+                  src={episode.thumb}
+                  alt=""
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              </div>
+              <div style={{ padding: '16px 18px 18px' }}>
               <div style={{ 
                 fontFamily: 'var(--font-display)', 
                 fontSize: '1.15rem', 
@@ -521,6 +519,7 @@ export function AudiovisualContent() {
               }}>
                 {episode.title}
               </div>
+              {episode.description ? (
               <p style={{ 
                 fontSize: '0.9rem', 
                 color: 'var(--ivory-dim)', 
@@ -529,6 +528,7 @@ export function AudiovisualContent() {
               }}>
                 {episode.description}
               </p>
+              ) : null}
               <span style={{ 
                 fontFamily: 'var(--font-mono)', 
                 fontSize: '0.65rem', 
@@ -538,6 +538,7 @@ export function AudiovisualContent() {
               }}>
                 Watch Episode →
               </span>
+              </div>
             </div>
           ))}
         </div>
@@ -601,7 +602,7 @@ export function AudiovisualContent() {
                 title="Bizarre Books Episode Video Player"
                 width="100%" 
                 height="100%" 
-                src={`https://www.youtube-nocookie.com/embed/${activeVideo}?autoplay=1&wmode=opaque&enablejsapi=1`} 
+                src={`https://www.youtube-nocookie.com/embed/${activeVideo}?autoplay=1&wmode=opaque&enablejsapi=1${activeEpisode?.start ? `&start=${activeEpisode.start}` : ''}`} 
                 style={{ border: 0 }} 
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen

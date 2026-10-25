@@ -173,6 +173,7 @@ export interface BizarreBookEpisode {
   youtubeId: string;
   start?: number;
   description: string;
+  thumb: string;
 }
 
 export interface Song {
@@ -189,14 +190,16 @@ export const songs: Song[] = [
 ];
 
 export const bizarreBooks: BizarreBookEpisode[] = [
-  { title: 'Apparitions at Harvard', youtubeId: '5JDxyVpmbJA', start: 16, description: 'Eerie specters and unexplained phenomena within the historic halls of Harvard Yard.' },
-  { title: 'Magi in Melrose', youtubeId: 'O_huh3uV63w', start: 13, description: 'Exploring the occult histories and esoteric practitioners hidden in Melrose, Massachusetts.' },
-  { title: 'Ipswitches in Essex', youtubeId: '5AWbhtRo9gQ', start: 39, description: 'Tracing folklore, local legends, and witch-trial history along the Essex coast.' },
-  { title: 'Devils in Dungeons', youtubeId: 'ap0ned0I5wk', start: 77, description: 'Delving into subterranean structures, dungeons, and early American horror lore.' },
-  { title: 'Masks and Monsters', youtubeId: 'c9c04EhvCGg', start: 74, description: 'An investigation into ritualistic masks, local monsters, and the psychology of fear.' },
-  { title: 'Wraiths in Wakefield', youtubeId: 'Q-iTRcnKOPs', description: 'Phantom sightings and chilling ghostly reports around the historic Wakefield estates.' },
-  { title: 'Sikhs of the Salish Sea', youtubeId: 'O5pukuVXg4M', start: 20, description: 'Uncovering the spiritual histories and early migrations across the Pacific Northwest waters.' },
-  { title: 'Firestone Freaks', youtubeId: 'ItuugteW4MI', description: 'Curious reports of anomalies and strange happenings near the Firestone industrial areas.' },
-  { title: 'Gothic Goblins', youtubeId: 'M3gL652N2YI', description: 'Gothic architecture and mischievous folklore critters of early New England.' },
-  { title: 'Sacrifice in the Stacks', youtubeId: 'vmTXjTLKYfs', description: 'A dark, atmospheric study of rituals and historic bindings hidden inside the library stacks.' }
+  { title: 'Nonfiction Narcotics', youtubeId: 'm-YUwBFcRVk', thumb: '/av/nonfiction-narcotics.jpg', description: 'Biohazard rooftops to subbasement dreams, large-format opiates block out the screams.' },
+  { title: 'Apparitions at Harvard', youtubeId: '5JDxyVpmbJA', start: 16, thumb: '/av/apparitions.jpg', description: "From the 'The Class of 1857' gate, to the Widener Library dungeons, until we find a document of a haunting at another, even older University." },
+  { title: 'Magi in Melrose', youtubeId: 'O_huh3uV63w', start: 13, thumb: '/av/magi.jpg', description: 'The depths of winter in a Boston suburb.' },
+  { title: 'Ipswitches in Essex', youtubeId: '5AWbhtRo9gQ', start: 39, thumb: '/av/ipswitches.jpg', description: 'From the snow-encrusted Ipswitch river to an old map of Salem Village.' },
+  { title: 'Devils in Dungeons', youtubeId: 'ap0ned0I5wk', start: 77, thumb: '/av/devils.jpg', description: 'The deepest stacks, the darkest subject' },
+  { title: 'Masks and Monsters', youtubeId: 'c9c04EhvCGg', start: 74, thumb: '/av/masks.jpg', description: 'From Harvard Yard\'s Robinson gate to Nata-aska kachina, "...impersonators of some monsters who formerly lived in caves in the San Francisco Mountains, prowling around at night preying on children."' },
+  { title: 'Wraiths in Wakefield', youtubeId: 'Q-iTRcnKOPs', thumb: '/av/wraiths.jpg', description: 'Piercing red eyes peer out from a dusty tome in a Boston suburb.' },
+  { title: 'Sikhs of the Salish Sea', youtubeId: 'O5pukuVXg4M', start: 20, thumb: '/av/sikhs.jpg', description: 'Rain and sun and holy visions, on a campus by the sea.' },
+  { title: 'Firestone Freaks', youtubeId: 'ItuugteW4MI', thumb: '/av/freaks.jpg', description: 'A gloomy fall day on an Ivy League campus, punctuated only by the sickly color of dripping skin, secreted beneath a neo-Gothic facade.' },
+  { title: 'Gothic Goblins', youtubeId: 'M3gL652N2YI', thumb: '/av/goblins.jpg', description: 'A whimsical gate, a curious microfilm archive, and a late-night attack on a Kentucky farmhouse.' },
+  { title: 'Sacrifice in the Stacks', youtubeId: 'vmTXjTLKYfs', thumb: '/av/sacrifice.jpg', description: '' },
+  { title: 'Teaser', youtubeId: '9aDLxYEKXiI', thumb: '/av/teaser.jpg', description: 'Ghosts and Goblins in the Library' },
 ];
