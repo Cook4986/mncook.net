@@ -1324,16 +1324,8 @@ export function TechnicalContent() {
         borderLeft: '2px solid var(--accent)',
         paddingLeft: '16px'
       }}>
-        Selected software from <ProjectName href="https://github.com/Cook4986">GitHub</ProjectName>: on-device vision, browser-side WebGL, and research pipelines for libraries, archaeology, and the field.
+        Selected software from <ProjectName href="https://github.com/Cook4986">GitHub</ProjectName>: browser-side WebGL and research pipelines for libraries and the field.
       </p>
-
-      <CollapsibleSection title="Rook Sensor — Privacy-first visual-to-emoji yard monitor">
-        <p><ProjectName href="https://github.com/Cook4986/rook-sensor">Rook</ProjectName> watches a yard and sends emoji summaries of what is happening — a delivery, a hawk, a possible coyote, sunrise — without saving or transmitting video. Frames exist only in RAM during inference. It runs 24/7 on a Raspberry Pi 5 with a Sony STARVIS camera and YOLO26n (NCNN), gating YOLO behind OpenCV MOG2 so idle frames cost almost nothing. Scene intelligence suppresses static fixtures, tracks lingerers, enriches with weather, and IDs birds by HSV before a scoring engine routes Slack, email, or a 3 AM digest.</p>
-        <ul style={{ listStyleType: 'disc', paddingLeft: '20px', color: 'var(--ivory-dim)', marginBottom: '20px' }}>
-          <li><span style={{ color: 'var(--ivory)' }}>Stack: Python, OpenCV, YOLO26n / NCNN, Raspberry Pi 5, Slack / email / SMS</span></li>
-        </ul>
-        <TechnicalPreview src="/Technical/rook-architecture.png" alt="Rook four-stage detection pipeline" caption="Architecture: motion gate → YOLO → scene intelligence → scoring and dispatch." tall />
-      </CollapsibleSection>
 
       <CollapsibleSection title="SliceIT — Browser-based 3D mesh slicer">
         <p><ProjectName href="https://github.com/Cook4986/SliceIT">SliceIT!</ProjectName> slices 3D meshes with boolean operations entirely in the browser — no installs, no sign-ups, no uploads. Knife, lasso, box, sphere, and free-floating plane tools run CUT, KEEP, or BOTH modes; heavy CSG work lives in a WebWorker via manifold-3d WASM so the UI stays responsive. Live demo: <ProjectName href="https://slice-it-chi.vercel.app">slice-it-chi.vercel.app</ProjectName>.</p>
@@ -1341,14 +1333,6 @@ export function TechnicalContent() {
           <li><span style={{ color: 'var(--ivory)' }}>Stack: React 19, TypeScript, Three.js, React Three Fiber, manifold-3d WASM, Zustand, Vite 6</span></li>
         </ul>
         <TechnicalPreview src="/Technical/slice-it.png" alt="SliceIT knife tool across four viewports" caption="Knife tool (K): plane cuts from orthographic and perspective views." />
-      </CollapsibleSection>
-
-      <CollapsibleSection title="AutoTomb — Giza diary-to-3D pipeline and excavation explorer">
-        <p><ProjectName href="https://github.com/Cook4986/AutoTomb">AutoTomb</ProjectName> takes Digital Giza tomb pages and returns AI-generated 3D models of ancient Egyptian objects mentioned in early 20th-century excavation diaries. It logs prompts, local outputs, and XYZ coordinates for placing those models in XR — a targeted fork of Longhand. The notebook feeds an A-Frame explorer at <ProjectName href="https://autotomb.pages.dev">autotomb.pages.dev</ProjectName>, where artifacts can be browsed by semantic layout, excavation date, and cluster.</p>
-        <ul style={{ listStyleType: 'disc', paddingLeft: '20px', color: 'var(--ivory-dim)', marginBottom: '20px' }}>
-          <li><span style={{ color: 'var(--ivory)' }}>Stack: Python, Selenium, OpenAI, UMAP, Meshy API, A-Frame</span></li>
-        </ul>
-        <TechnicalPreview src="/Technical/autotomb-throughput.jpg" alt="AutoTomb throughput: scrape, parse, images, models, A-Frame" caption="Throughput: Digital Giza scrape → ChatGPT parse/images → Meshy models → A-Frame." tall />
       </CollapsibleSection>
 
       <CollapsibleSection title="Nieto — Instagram network mapper">
