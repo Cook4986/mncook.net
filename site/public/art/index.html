@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,noarchive,nofollow,noimageindex,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0909">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src blob:; media-src blob:; script-src 'sha256-m+qEnUzWNYt+hO9Jjst+M/dcqhxgNUnZI5+XiPyMRmU='; style-src 'sha256-/x/FLngWKdUNYvqA9kFGCTD2BRDWhT+B8VTmfAXbXL8='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Private collection</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#0b0909;color:#efdec9;font:16px Georgia,serif}
+body{height:100vh;height:100dvh;display:grid;overflow:hidden;overscroll-behavior:none}
+main{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;position:relative;padding:max(7px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 47%,#341e1b,#0b0909 69%)}
+main[data-mode=figure]{background:radial-gradient(ellipse at 50% 44%,#403533,#1e1919 39%,#090808 74%)}
+main[data-mode=frame],main[data-mode=wide],main[data-mode=movie]{background:#0b0909}
+button{color:inherit;appearance:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #ffd99b;outline-offset:-2px}
+#gate{margin:auto;padding:22px;text-align:center;line-height:1.6;color:#cabbac}
+header{display:flex;justify-content:space-between;align-items:center;width:min(100%,510px);min-height:46px;margin-bottom:6px}
+header button{font:500 clamp(11px,3vw,13px) system-ui,sans-serif;color:#b6a59c;letter-spacing:.03em;min-height:44px;padding:0 clamp(4px,1.8vw,13px);position:relative}
+header button[aria-pressed=true]{color:#ffdda8}
+header button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 23% 3px;height:1px;background:#e0ad71}
+#stage{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:relative;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;container-type:size}
+#art{display:grid;place-items:center;width:100%;height:100%;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:zoom-in}
+img,video{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#art,video{position:absolute;inset:0;margin:auto}
+[data-mode=frame] #art{width:min(100%,177.77cqh);height:min(100%,56.25cqw)}
+[data-mode=frame] img{object-fit:cover;transform:scale(1.51);filter:brightness(1.08)}
+[data-mode=wide] img{filter:brightness(1.15)}
+[data-mode=figure] img{filter:drop-shadow(0 16px 13px #0007)}
+video{pointer-events:auto;touch-action:pan-y pinch-zoom}
+nav{display:flex;align-items:center;justify-content:space-between;width:min(100%,440px);gap:8px;margin-top:8px;min-height:58px}
+.arrow{border:1px solid #98755591;display:grid;place-items:center;border-radius:50%;width:46px;height:46px;flex-shrink:0;color:#f2d0a9}
+svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.45}
+#next svg{transform:rotate(180deg)}
+#label{text-align:center;line-height:1.15;font-size:clamp(16px,4.7vw,21px)}
+#counter{display:block;margin-top:5px;color:#baa88e;font:11px system-ui,sans-serif;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+#retry{z-index:2;background:#241f1d;padding:14px 22px;border-radius:4px}
+main.focus{padding:0}
+.focus header,.focus nav{display:none}
+.focus #art{cursor:zoom-out}
+@media(hover:hover){.arrow:hover,header button:hover{color:#ffdeac;border-color:#edc78c}}
+@media(orientation:landscape) and (max-height:520px){main{padding:0 56px}header{min-height:37px;margin:0}header button{min-height:36px}nav{position:absolute;inset:0;margin:auto;width:100%;padding:0 5px;pointer-events:none}.arrow{pointer-events:auto;background:#100d0dc0}#label{display:none}}
+@media(prefers-reduced-motion:no-preference){#art img{animation:appear .16s ease-out}@keyframes appear{from{opacity:.53}}}
+</style>
+</head>
+<body>
+<div role="status" id="gate">Opening collection…</div>
+<main hidden aria-label="Gallery" aria-roledescription="carousel">
+<header aria-label="Collections" hidden></header>
+<section id="stage">
+<button id="art" aria-label="Toggle full view"></button>
+<button id="retry" hidden>Tap to retry</button>
+</section>
+<nav aria-label="Browse slides">
+<button id="prev" aria-label="Previous" class="arrow"><svg viewBox="0 0 24 24"><path d="M13 5l-7 7 7 7M6 12h15"/></svg></button>
+<div id="label" aria-live="polite" aria-atomic="true"><span id="caption"></span><span id="counter"></span></div>
+<button id="next" aria-label="Next" class="arrow"><svg viewBox="0 0 24 24"><path d="M13 5l-7 7 7 7M6 12h15"/></svg></button>
+</nav>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), main=$('main'), gate=$('#gate'), menu=$('header'), stage=$('#stage'), art=$('#art'), retry=$('#retry');
+const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0));
+const key=s=>crypto.subtle.importKey('raw',decode(s),'AES-GCM',false,['decrypt']);
+const unseal=(key,bytes,label)=>crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode(label)},key,bytes.subarray(12));
+const cache=new Map();
+let group,seq=0,film,active,start,moved=false;
+async function load(g,i){
+ const [title,alt,file,mode]=g.items[i];
+ if(!cache.has(file)){
+  const job=(async()=>{
+   const r=await fetch('/view/5dbbdea07dc06cf87e659466/'+file,{credentials:'omit',redirect:'error'});
+   if(!r.ok)throw Error();
+   const data=await unseal(g.secret,new Uint8Array(await r.arrayBuffer()),file);
+   const blob=new Blob([data],{type:mode==='movie'?'video/mp4':'image/webp'});
+   const url=URL.createObjectURL(blob);
+   if(mode==='movie')return {url};
+   const image=new Image();
+   image.src=url;image.alt=alt;image.draggable=false;
+   try{await image.decode()}catch(e){URL.revokeObjectURL(url);throw e}
+   return {url,image};
+  })();
+  cache.set(file,job);
+  job.catch(()=>{if(cache.get(file)===job)cache.delete(file)});
+ }
+ return cache.get(file);
+}
+function trim(keep){
+ for(const [file,job] of cache){
+  if(keep.has(file))continue;
+  cache.delete(file);
+  job.then(x=>URL.revokeObjectURL(x.url),()=>{});
+ }
+}
+async function show(n){
+ const ticket=++seq,g=group,len=g.items.length,i=(n+len)%len;
+ g.pos=i;
+ const [title,alt,file,mode]=g.items[i];
+ retry.hidden=true;
+ if(film){film.pause();film.remove();film=null}
+ const timer=setTimeout(()=>{if(ticket===seq)$('#caption').textContent='Loading…'},300);
+ try{
+  const item=await load(g,i);
+  if(ticket!==seq)return;
+  art.hidden=mode==='movie';
+  art.replaceChildren();
+  main.dataset.mode=mode;
+  if(art.hidden){
+   main.classList.remove('focus');
+   film=document.createElement('video');
+   film.controls=true;film.playsInline=true;film.muted=true;film.loop=true;
+   film.setAttribute('aria-label',alt);film.src=item.url;
+   stage.append(film);
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)film.play().catch(()=>{});
+  }else{
+   art.append(item.image);art.setAttribute('aria-label',alt+'. Toggle full view.');
+  }
+  $('#caption').textContent=title;
+  $('#counter').textContent=String(i+1).padStart(2,'0')+' / '+String(len).padStart(2,'0');
+  document.title='Summoners · '+g.name;
+  const next=(i+1)%len,prev=(i+len-1)%len;
+  trim(new Set([file,g.items[next][2],g.items[prev][2]]));
+  if(!navigator.connection?.saveData&&mode!=='movie'){
+   load(g,next).catch(()=>{});load(g,prev).catch(()=>{});
+  }
+ }catch{
+  if(ticket===seq){retry.hidden=false;$('#caption').textContent='Couldn’t load this slide';$('#counter').textContent=''}
+ }finally{clearTimeout(timer)}
+}
+function select(g){
+ group=g;
+ main.classList.remove('focus');
+ if(active)active.setAttribute('aria-pressed','false');
+ active=g.button;active.setAttribute('aria-pressed','true');
+ show(g.pos);
+}
+async function init(){
+ const token=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{21}[AQgw]$/.test(token))throw Error();
+ const master=await key(token);
+ const sets=JSON.parse(new TextDecoder().decode(await unseal(master,decode('cqK-kruhWTlyrbepfBpHJcAnVwKTemZUYc8hPKU7Hybc2j5WglwMWD-09RSatYYWyuQtA4Ns6HX1QpyXdhXs0GRXn78YtB0BRtbHRGnQqwB50deyoOG4kUGorljAg27_s69yrOqbn0oOLErV1er_HHT-maZORIXCRMei6bGSWIpeHDdkoIu3qanlbgPYRVjQRsjlCA5TfsnLUkdTNJY3BC8gofdBQs3jhIvXU9-0_DM32ySNyCgGNlbbiA_PYxK61vUekHEI0BZccGQ_FLFH70tRsfzsKpM5keFDVxaGKlmuFEIfQl-wIZU9DPGBin-XjFHDXiVabSNLzC3-Iej9v38hV9-WszX7s3TcnVNrY5cM_U911BaI7l5NCTrEXpVxq6BOL8zYUhv00vjpKuIVNw4xIZrvzswkR_AihxpthV64VAjcKH5-XUPssff6A1L81PgTnPesW_wczVjSCQsry3SlPrOnRpEgJhUrm7dA5szYbIuBb_NXSXxNPMfLzHDoMh_yy6AjerwGLtxXbuHmqmKPDPyMyfK7FZotS8L9XkjWbLmo59Qt4pISVzfisMiLv_YwBc48QBaG5liz6G8hisJV7R422Kv2iDBMg7RlfR-S46mX4aPF3aw2AN5BlTQcCs12nWkxmTwXk9F98KpXVV0DA3XyLeF1knb8XKJ0Ywsqo9-y'),'index')));
+ for(const g of sets){
+  g.secret=await key(g.key);g.pos=0;
+  if(g.name==='Cutscenes'){
+   for(let i=g.items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[g.items[i],g.items[j]]=[g.items[j],g.items[i]]}
+  }
+  const button=document.createElement('button');
+  button.textContent=g.name;button.onclick=()=>select(g);g.button=button;
+  menu.append(button);
+ }
+ menu.hidden=sets.length===1;
+ gate.hidden=true;main.hidden=false;
+ select(sets[0]);
+}
+$('#prev').onclick=()=>show(group.pos-1);
+$('#next').onclick=()=>show(group.pos+1);
+retry.onclick=()=>show(group.pos);
+art.onclick=e=>{if(!moved||!e.detail)main.classList.toggle('focus')};
+stage.onpointerdown=e=>{start=e.isPrimary?[e.clientX,e.clientY]:null;moved=false};
+stage.onpointercancel=()=>{start=null;moved=true};
+stage.onpointerup=e=>{
+ if(!start)return;
+ const x=e.clientX-start[0],y=e.clientY-start[1];start=null;
+ moved=Math.hypot(x,y)>10;
+ if(Math.abs(x)>38&&Math.abs(x)>1.35*Math.abs(y))show(group.pos+(x<0?1:-1));
+};
+document.onkeydown=e=>{
+ if(!group||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape')main.classList.remove('focus');
+ if(e.target===film)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();show(group.pos+(e.key==='ArrowLeft'?-1:1));
+ }
+};
+window.onhashchange=()=>location.reload();
+init().catch(()=>{gate.textContent='Private collection. Open the complete link to view it.'});
+</script>
+</body>
+</html>
