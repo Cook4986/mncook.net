@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,noarchive,nofollow,noimageindex,nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b0909">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src blob:; media-src blob:; script-src 'sha256-bmFjKU3BYlARfkIB37pFpnbjRKJwRfIfjGWjco/YroE='; style-src 'sha256-77SROPOSPVaB8KMJt3KHhaNPnwRAqyi0xs/rF+ZIMsg='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src blob:; media-src blob:; script-src 'sha256-bmFjKU3BYlARfkIB37pFpnbjRKJwRfIfjGWjco/YroE='; style-src 'sha256-Qmm6wa6qvMSKGJVPDTrdW8QDFNsh+25vo3P9x2thwoU='; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Private collection</title>
 <style>
 *{box-sizing:border-box}
@@ -26,7 +26,7 @@ header button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 2
 #stage{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:relative;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;container-type:size}
 #art{display:grid;place-items:center;width:100%;height:100%;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:zoom-in}
 img,video{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#art,video{position:absolute;inset:0;margin:auto}
+#art,#art img,video{position:absolute;inset:0;margin:auto}
 [data-mode=wide] img{filter:brightness(1.15)}
 [data-mode=figure] img{filter:drop-shadow(0 16px 13px #0007)}
 video{pointer-events:auto;touch-action:pan-y pinch-zoom}
@@ -41,6 +41,7 @@ main.focus{padding:0}
 .focus header,.focus nav{display:none}
 .focus #art{cursor:zoom-out}
 @media(hover:hover){.arrow:hover,header button:hover{color:#ffdeac;border-color:#edc78c}}
+@media(min-width:900px) and (min-height:521px){main{padding:10px 88px 14px}header{width:auto;gap:10px;min-height:50px}header button{font-size:15px;padding:0 18px}nav{width:auto;justify-content:center;min-height:56px}.arrow{position:absolute;top:calc(50% - 26px);width:52px;height:52px;background:#100d0d99}#prev{left:18px}#next{right:18px}#label{font-size:22px}#counter{font-size:12px}}
 @media(orientation:landscape) and (max-height:520px){main{padding:0 56px}header{min-height:37px;margin:0}header button{min-height:36px}nav{position:absolute;inset:0;margin:auto;width:100%;padding:0 5px;pointer-events:none}.arrow{pointer-events:auto;background:#100d0dc0}#label{display:none}}
 @media(prefers-reduced-motion:no-preference){#art img{animation:appear .16s ease-out}@keyframes appear{from{opacity:.53}}}
 </style>
